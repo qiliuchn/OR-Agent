@@ -363,6 +363,11 @@ class LLMClient:
         Returns:
             str: LLM response string
         """
+        
+        if "kimi" in self.model_name.lower():
+            # kimi does not support temperature
+            kwargs.pop("temperature", None)
+        
         choices = None
         for attempt in range(self.max_tries):
             try:
